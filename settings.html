@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - Al Khwarizmi CTF Contest</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="bootstrap-custom.css" />
+  </head>
+  <body>
+    <!-- Bootstrap Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-lg">
+        <a class="navbar-brand" href="index.html">
+          <i class="fas fa-flag"></i> CTFd
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="users.html">Users</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams.html">Teams</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="scoreboard.html">Scoreboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="challenges.html">Challenges</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin.html"
+                ><i class="fas fa-lock"></i> Admin Panel</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="notifications.html"
+                ><i class="fas fa-bell"></i> Notifications</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="team-profile.html"
+                ><i class="fas fa-users"></i> Team</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="profile.html"
+                ><i class="fas fa-user-circle"></i> Profile</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="settings.html"
+                ><i class="fas fa-cog"></i> Settings</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" aria-label="Sign out"
+                ><i class="fas fa-sign-out-alt"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Settings Hero Section -->
+    <div class="settings-hero">
+      <h1>Settings</h1>
+    </div>
+
+    <!-- Settings Container -->
+    <div class="settings-container">
+      <!-- Settings Sidebar -->
+      <aside class="settings-sidebar">
+        <div class="settings-tabs">
+          <button class="settings-tab active" data-tab="profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+          </button>
+          <button class="settings-tab" data-tab="access-tokens">
+            <i class="fas fa-key"></i>
+            <span>Access Tokens</span>
+          </button>
+          <button class="settings-tab" data-tab="preferences">
+            <i class="fas fa-sliders-h"></i>
+            <span>Preferences</span>
+          </button>
+          <button class="settings-tab" data-tab="security">
+            <i class="fas fa-shield-alt"></i>
+            <span>Security</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Settings Content -->
+      <main class="settings-content">
+        <!-- Profile Tab -->
+        <div class="settings-panel active" id="profile-panel">
+          <div class="panel-header">
+            <h2>Profile Settings</h2>
+            <p>Manage your account information</p>
+          </div>
+
+          <form class="settings-form" id="profileForm">
+            <div class="form-group">
+              <label for="username">User Name</label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                value="admin"
+                placeholder="Enter your username"
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value="admin@gmail.com"
+                placeholder="Enter your email"
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input
+                type="password"
+                id="currentPassword"
+                name="currentPassword"
+                placeholder="Enter current password"
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="newPassword">Password</label>
+              <input
+                type="password"
+                id="newPassword"
+                name="newPassword"
+                placeholder="Enter new password (leave blank to keep current)"
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="affiliation">Affiliation</label>
+              <input
+                type="text"
+                id="affiliation"
+                name="affiliation"
+                placeholder="Enter your organization or school"
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+              <button type="reset" class="btn btn-secondary">
+                <i class="fas fa-undo"></i> Reset
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Access Tokens Tab -->
+        <div class="settings-panel" id="access-tokens-panel">
+          <div class="panel-header">
+            <h2>Access Tokens</h2>
+            <p>Manage API tokens for programmatic access</p>
+          </div>
+
+          <div class="token-generator">
+            <h3>Generate New Token</h3>
+
+            <div class="form-group">
+              <label for="tokenExpiration">Expiration</label>
+              <input
+                type="date"
+                id="tokenExpiration"
+                name="tokenExpiration"
+                placeholder="mm/dd/yyyy"
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="tokenDescription">Usage Description</label>
+              <textarea
+                id="tokenDescription"
+                name="tokenDescription"
+                placeholder="Describe what this token will be used for"
+                class="form-input"
+                rows="4"
+              ></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="generateTokenBtn">
+              <i class="fas fa-plus"></i> Generate
+            </button>
+          </div>
+
+          <div class="active-tokens">
+            <h3>Active Tokens</h3>
+            <div class="tokens-table-wrapper">
+              <table class="tokens-table">
+                <thead>
+                  <tr>
+                    <th>Created</th>
+                    <th>Expiration</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tokensTableBody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences Tab -->
+        <div class="settings-panel" id="preferences-panel">
+          <div class="panel-header">
+            <h2>Preferences</h2>
+            <p>Customize your experience</p>
+          </div>
+
+          <form class="settings-form" id="preferencesForm">
+            <div class="form-group">
+              <label>Theme</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="theme" value="light" checked />
+                  <span>Light Mode</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="theme" value="dark" />
+                  <span>Dark Mode</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="theme" value="auto" />
+                  <span>Auto (System)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="emailNotifications" checked />
+                <span>Receive email notifications</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="pushNotifications" checked />
+                <span>Receive push notifications</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="announcements" checked />
+                <span>Receive contest announcements</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="language">Language</label>
+              <select name="language" id="language" class="form-input">
+                <option value="en">English</option>
+                <option value="ar">العربية (Arabic)</option>
+                <option value="fr">Français (French)</option>
+                <option value="de">Deutsch (German)</option>
+                <option value="es">Español (Spanish)</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Preferences
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Security Tab -->
+        <div class="settings-panel" id="security-panel">
+          <div class="panel-header">
+            <h2>Security Settings</h2>
+            <p>Manage your account security</p>
+          </div>
+
+          <div class="security-section">
+            <h3><i class="fas fa-shield-alt"></i> Two-Factor Authentication</h3>
+            <p>Add an extra layer of security to your account</p>
+            <button class="btn btn-secondary" id="enable2FA">
+              <i class="fas fa-shield-alt"></i> Enable 2FA
+            </button>
+          </div>
+
+          <div class="security-section">
+            <h3><i class="fas fa-history"></i> Login History</h3>
+            <p>View recent login activity on your account</p>
+            <div class="login-history" id="loginHistory">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <div class="security-section danger">
+            <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+            <p>Delete your account and all associated data</p>
+            <button class="btn btn-danger" id="deleteAccountBtn">
+              <i class="fas fa-trash"></i> Delete Account
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="settings-footer">
+      <p>Powered by CTFd</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>

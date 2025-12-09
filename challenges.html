@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Challenges - Al Khwarizmi CTF Contest</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6.4.0 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Custom Theme CSS -->
+    <link rel="stylesheet" href="bootstrap-custom.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <i class="fas fa-flag"></i>
+          <span>CTFd</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="users.html">Users</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams.html">Teams</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="scoreboard.html">Scoreboard</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="challenges.html"
+                >Challenges</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin.html">
+                <i class="fas fa-lock"></i> Admin Panel
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="notifications.html">
+                <i class="fas fa-bell"></i> Notifications
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="team-profile.html">
+                <i class="fas fa-users"></i> Team
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="profile.html">
+                <i class="fas fa-user-circle"></i> Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html">
+                <i class="fas fa-cog"></i> Settings
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-light py-5">
+      <div class="container">
+        <div class="page-header-content">
+          <h1 class="display-4 fw-bold">Challenges</h1>
+          <p class="lead text-muted">
+            Explore all available challenges and test your cybersecurity skills
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content challenges-main py-5">
+      <div class="container-fluid">
+        <div class="challenges-layout row g-4">
+          <!-- Sidebar - Categories -->
+          <aside class="challenges-sidebar col-lg-3">
+            <div class="card shadow-sm">
+              <div
+                class="card-header bg-dark text-white d-flex justify-content-between align-items-center"
+              >
+                <h5 class="mb-0"><i class="fas fa-filter"></i> Categories</h5>
+                <button
+                  class="reset-filters-btn btn btn-sm btn-outline-light"
+                  id="resetFiltersBtn"
+                >
+                  Reset
+                </button>
+              </div>
+              <div class="card-body p-0">
+                <div class="category-list">
+                  <button
+                    class="category-btn btn btn-outline-primary w-100 text-start px-3 py-2 border-0 active"
+                    data-category="all"
+                  >
+                    <span class="category-label">All Challenges</span>
+                    <span class="category-count badge bg-primary ms-2">25</span>
+                  </button>
+                  <button
+                    class="category-btn btn btn-outline-primary w-100 text-start px-3 py-2 border-0"
+                    data-category="crypto"
+                  >
+                    <i class="fas fa-lock me-2"></i>
+                    <span class="category-label">Cryptography</span>
+                    <span class="category-count badge bg-primary ms-2">6</span>
+                  </button>
+                  <button
+                    class="category-btn btn btn-outline-primary w-100 text-start px-3 py-2 border-0"
+                    data-category="osint"
+                  >
+                    <i class="fas fa-search me-2"></i>
+                    <span class="category-label">OSINT</span>
+                    <span class="category-count badge bg-primary ms-2">4</span>
+                  </button>
+                  <button
+                    class="category-btn btn btn-outline-primary w-100 text-start px-3 py-2 border-0"
+                    data-category="steganography"
+                  >
+                    <i class="fas fa-image me-2"></i>
+                    <span class="category-label">Steganography</span>
+                    <span class="category-count badge bg-primary ms-2">3</span>
+                  </button>
+                  <button
+                    class="category-btn btn btn-outline-primary w-100 text-start px-3 py-2 border-0"
+                    data-category="forensics"
+                  >
+                    <i class="fas fa-magnifying-glass me-2"></i>
+                    <span class="category-label">Forensics</span>
+                    <span class="category-count badge bg-primary ms-2">5</span>
+                  </button>
+                  <button
+                    class="category-btn btn btn-outline-primary w-100 text-start px-3 py-2 border-0"
+                    data-category="misc"
+                  >
+                    <i class="fas fa-puzzle-piece me-2"></i>
+                    <span class="category-label">Miscellaneous</span>
+                    <span class="category-count badge bg-primary ms-2">4</span>
+                  </button>
+                  <button
+                    class="category-btn btn btn-outline-primary w-100 text-start px-3 py-2 border-0"
+                    data-category="web"
+                  >
+                    <i class="fas fa-globe me-2"></i>
+                    <span class="category-label">Web</span>
+                    <span class="category-count badge bg-primary ms-2">8</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Difficulty Filter -->
+            <div class="card shadow-sm mt-3">
+              <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                  <i class="fas fa-layer-group"></i> Difficulty
+                </h5>
+              </div>
+              <div class="card-body">
+                <div class="difficulty-options">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="easy"
+                      id="diffEasy"
+                    />
+                    <label class="form-check-label" for="diffEasy">
+                      Easy
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="medium"
+                      id="diffMedium"
+                    />
+                    <label class="form-check-label" for="diffMedium">
+                      Medium
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="hard"
+                      id="diffHard"
+                    />
+                    <label class="form-check-label" for="diffHard">
+                      Hard
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="insane"
+                      id="diffInsane"
+                    />
+                    <label class="form-check-label" for="diffInsane">
+                      Insane
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Filter -->
+            <div class="card shadow-sm mt-3">
+              <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-check-circle"></i> Status</h5>
+              </div>
+              <div class="card-body">
+                <div class="status-options">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="solved"
+                      id="statusSolved"
+                    />
+                    <label class="form-check-label" for="statusSolved">
+                      Solved
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="attempted"
+                      id="statusAttempted"
+                    />
+                    <label class="form-check-label" for="statusAttempted">
+                      Attempted
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="unsolved"
+                      id="statusUnsolved"
+                    />
+                    <label class="form-check-label" for="statusUnsolved">
+                      Not Solved
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Content Area -->
+          <section class="challenges-content col-lg-9">
+            <!-- Controls -->
+            <div class="challenges-controls mb-4">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-0">
+                      <i class="fas fa-search"></i>
+                    </span>
+                    <input
+                      type="text"
+                      id="searchChallenges"
+                      class="form-control border-start-0"
+                      placeholder="Search challenges..."
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="d-flex gap-2 justify-content-end">
+                    <select
+                      id="sortBy"
+                      class="sort-select form-select form-select-sm"
+                    >
+                      <option value="newest">Newest</option>
+                      <option value="points">Points (High to Low)</option>
+                      <option value="solves">Most Solved</option>
+                      <option value="difficulty">Difficulty</option>
+                    </select>
+                    <button
+                      class="view-toggle-btn btn btn-outline-secondary btn-sm"
+                      id="viewToggleBtn"
+                      aria-label="Toggle view"
+                    >
+                      <i class="fas fa-th"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Challenges Stats -->
+            <div class="challenges-stats mb-4">
+              <p class="text-muted">
+                Showing
+                <span id="challengeCount" class="fw-bold">0</span> challenges
+                <span id="filterInfo"></span>
+              </p>
+            </div>
+
+            <!-- Challenges Grid -->
+            <div class="challenges-grid row g-4" id="challengesGrid">
+              <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- No Results -->
+            <div
+              class="no-results text-center py-5"
+              id="noResults"
+              style="display: none"
+            >
+              <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+              <h3>No challenges found</h3>
+              <p class="text-muted">
+                Try adjusting your filters or search term
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Challenge Modal -->
+      <div
+        class="challenge-modal modal fade"
+        id="challengeModal"
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content">
+            <div class="modal-header border-bottom">
+              <div>
+                <span
+                  class="modal-category-badge badge bg-info me-2"
+                  id="modalCategory"
+                >
+                  Category
+                </span>
+                <span
+                  class="modal-difficulty-badge badge bg-warning"
+                  id="modalDifficulty"
+                >
+                  Easy
+                </span>
+              </div>
+              <button
+                type="button"
+                class="btn-close"
+                id="modalClose"
+                aria-label="Close"
+              ></button>
+            </div>
+
+            <div class="modal-body">
+              <h2 class="mb-4" id="modalTitle">Challenge Name</h2>
+
+              <div class="modal-info row mb-4">
+                <div class="col-md-4">
+                  <div class="info-item">
+                    <span class="info-label text-muted small">Points:</span>
+                    <div class="info-value fw-bold" id="modalPoints">100</div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="info-item">
+                    <span class="info-label text-muted small">Solves:</span>
+                    <div class="info-value fw-bold" id="modalSolves">25</div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="info-item">
+                    <span class="info-label text-muted small">Status:</span>
+                    <div class="info-value fw-bold" id="modalStatus">
+                      Unsolved
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr />
+
+              <div class="modal-description mb-4">
+                <h5>Description</h5>
+                <p id="modalDesc">Challenge description goes here</p>
+              </div>
+
+              <div class="modal-hints mb-4" id="modalHintsSection">
+                <h5>Hints</h5>
+                <div id="modalHints"></div>
+              </div>
+
+              <div
+                class="modal-files mb-4"
+                id="modalFilesSection"
+                style="display: none"
+              >
+                <h5>Files</h5>
+                <div id="modalFiles"></div>
+              </div>
+
+              <div class="modal-submissions">
+                <h5>Flag Submission</h5>
+                <div class="input-group mb-3">
+                  <input
+                    type="text"
+                    id="flagInput"
+                    class="form-control"
+                    placeholder="Enter the flag here..."
+                  />
+                  <button
+                    class="submit-flag-btn btn btn-primary"
+                    id="submitFlagBtn"
+                  >
+                    <i class="fas fa-check"></i> Submit Flag
+                  </button>
+                </div>
+                <div class="submission-feedback" id="submissionFeedback"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-4 mt-5">
+      <div class="container">
+        <div
+          class="footer-content d-flex justify-content-between align-items-center flex-wrap gap-3"
+        >
+          <p class="mb-0">Powered by <strong>CTFd</strong></p>
+          <div class="footer-links">
+            <a href="index.html" class="text-white-50 text-decoration-none me-3"
+              >Home</a
+            >
+            <a href="#" class="text-white-50 text-decoration-none me-3"
+              >About</a
+            >
+            <a href="#" class="text-white-50 text-decoration-none me-3"
+              >Privacy</a
+            >
+            <a href="#" class="text-white-50 text-decoration-none me-3"
+              >Terms</a
+            >
+            <a href="#" class="text-white-50 text-decoration-none">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Application Scripts -->
+    <script src="script.js"></script>
+    <script src="challenges.js"></script>
+  </body>
+</html>

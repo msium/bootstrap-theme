@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Al Khwarizmi CTF Contest</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="bootstrap-custom.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.min.js"></script>
+  </head>
+  <body>
+    <!-- Update Banner -->
+    <div class="update-banner">
+      <p><strong>A new CTFd version is available!</strong></p>
+    </div>
+
+    <!-- Bootstrap Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-lg">
+        <a class="navbar-brand" href="index.html">
+          <i class="fas fa-flag"></i> CTFd Admin
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#"
+                ><i class="fas fa-chart-line"></i> Statistics</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="notifications.html"
+                ><i class="fas fa-bell"></i> Notifications</a
+              >
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Pages</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="users.html">Users</a></li>
+                <li><a class="dropdown-item" href="teams.html">Teams</a></li>
+                <li>
+                  <a class="dropdown-item" href="scoreboard.html">Scoreboard</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="challenges.html">Challenges</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Submissions</a
+              >
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Config</a></li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Plugins</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" aria-label="Help">
+                <i class="fas fa-circle-question"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Admin Hero Section -->
+    <div class="admin-hero">
+      <h1>Statistics</h1>
+    </div>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon users">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-content">
+            <h3>Users Registered</h3>
+            <p class="stat-number" id="usersCount">3</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon teams">
+            <i class="fas fa-flag"></i>
+          </div>
+          <div class="stat-content">
+            <h3>Teams Registered</h3>
+            <p class="stat-number" id="teamsCount">2</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon ip">
+            <i class="fas fa-server"></i>
+          </div>
+          <div class="stat-content">
+            <h3>IP Addresses</h3>
+            <p class="stat-number" id="ipCount">366</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon points">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="stat-content">
+            <h3>Total Possible Points</h3>
+            <p class="stat-number" id="pointsCount">1700</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon challenges">
+            <i class="fas fa-puzzle-piece"></i>
+          </div>
+          <div class="stat-content">
+            <h3>Challenges</h3>
+            <p class="stat-number" id="challengesCount">5</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Stats Info Section -->
+      <section class="main-stats">
+        <div class="stats-info">
+          <h3>Statistics Summary</h3>
+          <ul class="info-list">
+            <li id="mostSolves">
+              Test Web has the most solves with <strong>1 solves</strong>
+            </li>
+            <li id="leastSolves">
+              Test Web has the least solves with <strong>1 solves</strong>
+            </li>
+            <li class="info-placeholder"></li>
+            <li class="info-placeholder"></li>
+          </ul>
+        </div>
+
+        <!-- Solve Counts Chart -->
+        <div class="chart-section">
+          <div class="chart-header">
+            <h3>Solve Counts</h3>
+            <div class="chart-controls">
+              <button class="chart-btn" title="Download">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="chart-btn" title="Refresh">
+                <i class="fas fa-sync"></i>
+              </button>
+              <button class="chart-btn" title="Chart Type">
+                <i class="fas fa-chart-bar"></i>
+              </button>
+              <button class="chart-btn" title="Fullscreen">
+                <i class="fas fa-expand"></i>
+              </button>
+              <button class="chart-btn" title="Download CSV">
+                <i class="fas fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="solveCountsChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary Charts Row 1 -->
+      <section class="charts-row">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Score Distribution</h3>
+            <div class="chart-controls">
+              <button class="chart-btn" title="Download">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="chart-btn" title="Refresh">
+                <i class="fas fa-sync"></i>
+              </button>
+              <button class="chart-btn" title="Chart Type">
+                <i class="fas fa-chart-bar"></i>
+              </button>
+              <button class="chart-btn" title="Fullscreen">
+                <i class="fas fa-expand"></i>
+              </button>
+              <button class="chart-btn" title="Download CSV">
+                <i class="fas fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="scoreDistributionChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Solve Percentages per Challenge</h3>
+            <div class="chart-controls">
+              <button class="chart-btn" title="Download">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="chart-btn" title="Refresh">
+                <i class="fas fa-sync"></i>
+              </button>
+              <button class="chart-btn" title="Chart Type">
+                <i class="fas fa-chart-bar"></i>
+              </button>
+              <button class="chart-btn" title="Fullscreen">
+                <i class="fas fa-expand"></i>
+              </button>
+              <button class="chart-btn" title="Download CSV">
+                <i class="fas fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="solvePercentagesChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary Charts Row 2 -->
+      <section class="charts-row">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Submission Percentages</h3>
+            <div class="chart-controls">
+              <button class="chart-btn" title="Download">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="chart-btn" title="Download CSV">
+                <i class="fas fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <div class="doughnut-wrapper">
+            <canvas id="submissionChart"></canvas>
+            <div class="doughnut-stats">
+              <p><strong>4</strong> right submissions</p>
+              <p><strong>2</strong> wrong submissions</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Category Breakdown</h3>
+            <div class="chart-controls">
+              <button class="chart-btn" title="Download">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="chart-btn" title="Download CSV">
+                <i class="fas fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <div class="doughnut-wrapper">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Point Breakdown</h3>
+            <div class="chart-controls">
+              <button class="chart-btn" title="Download">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="chart-btn" title="Download CSV">
+                <i class="fas fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <div class="doughnut-wrapper">
+            <canvas id="pointsChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Management Sections -->
+      <section class="management-section">
+        <div class="section-header">
+          <h2><i class="fas fa-users-cog"></i> Quick Actions</h2>
+        </div>
+        <div class="quick-actions-grid">
+          <button class="action-btn">
+            <i class="fas fa-user-plus"></i>
+            <span>Add User</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-flag"></i>
+            <span>Create Challenge</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-clipboard-check"></i>
+            <span>Review Submissions</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-envelope"></i>
+            <span>Send Announcement</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-sliders-h"></i>
+            <span>Contest Settings</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-database"></i>
+            <span>Backup Data</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <div class="admin-footer">
+        <p>Powered by CTFd</p>
+        <p>Version 3.7.4</p>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

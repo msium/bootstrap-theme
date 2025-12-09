@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Al Khwarizmi CTF Contest</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="bootstrap-custom.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.min.js"></script>
+  </head>
+  <body>
+    <!-- Bootstrap Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-lg">
+        <a class="navbar-brand" href="index.html">
+          <i class="fas fa-flag"></i> CTFd
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="users.html">Users</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams.html">Teams</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="scoreboard.html">Scoreboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="challenges.html">Challenges</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin.html"
+                ><i class="fas fa-lock"></i> Admin Panel</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="notifications.html"
+                ><i class="fas fa-bell"></i> Notifications</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="team-profile.html"
+                ><i class="fas fa-users"></i> Team</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="profile.html"
+                ><i class="fas fa-user-circle"></i> Profile</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html"
+                ><i class="fas fa-cog"></i> Settings</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile Hero Section -->
+    <div class="profile-hero">
+      <div class="profile-hero-content">
+        <h1>profile</h1>
+        <div class="profile-avatar">
+          <img src="https://via.placeholder.com/120" alt="Admin Avatar" />
+        </div>
+        <h2 id="username" class="profile-name">admin</h2>
+        <div class="profile-badge">
+          <i class="fas fa-crown"></i>
+          <span id="userRank" class="rank-text">1st place</span>
+        </div>
+        <div class="profile-score">
+          <span id="userScore" class="score-amount">1300</span>
+          <span class="score-text">points</span>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-primary">
+            <i class="fas fa-edit"></i> Edit Profile
+          </button>
+          <button class="btn btn-secondary">
+            <i class="fas fa-key"></i> Change Password
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Stats Container -->
+    <div class="profile-container">
+      <!-- Profile Sidebar -->
+      <aside class="profile-sidebar">
+        <div class="sidebar-section">
+          <h3>Quick Stats</h3>
+          <div class="stat-item">
+            <span class="stat-label">Rank</span>
+            <span class="stat-value" id="sidebarRank">#1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Points</span>
+            <span class="stat-value" id="sidebarScore">1300</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Challenges Solved</span>
+            <span class="stat-value" id="solveCount">4</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Challenges Failed</span>
+            <span class="stat-value" id="failCount">2</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Success Rate</span>
+            <span class="stat-value" id="successRate">66.67%</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Account Info</h3>
+          <div class="info-item">
+            <label>Email</label>
+            <p id="userEmail">admin@ctf.com</p>
+          </div>
+          <div class="info-item">
+            <label>Member Since</label>
+            <p id="joinDate">November 15, 2025</p>
+          </div>
+          <div class="info-item">
+            <label>Last Activity</label>
+            <p id="lastActivity">December 7, 2025</p>
+          </div>
+          <div class="info-item">
+            <label>Time Zone</label>
+            <p id="timezone">GMT+03:00 (Arabia Standard Time)</p>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Achievements</h3>
+          <div class="achievements-list">
+            <div class="achievement-badge" title="Solved 1 challenge">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="achievement-badge" title="Solved 3 challenges">
+              <i class="fas fa-gem"></i>
+            </div>
+            <div class="achievement-badge" title="Scored 1000 points">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="achievement-badge" title="10-challenge streak">
+              <i class="fas fa-fire"></i>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Profile Main Content -->
+      <main class="profile-main">
+        <!-- Statistics Section -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Statistics</h2>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-container">
+              <h3>Solve Percentages</h3>
+              <div class="chart-wrapper">
+                <canvas id="solveChart"></canvas>
+              </div>
+              <div class="chart-download">
+                <a
+                  href="#"
+                  class="download-link"
+                  aria-label="Download Solve Percentages chart"
+                  ><i class="fas fa-download"></i
+                ></a>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <h3>Category Breakdown</h3>
+              <div class="chart-wrapper">
+                <canvas id="categoryChart"></canvas>
+              </div>
+              <div class="chart-download">
+                <a
+                  href="#"
+                  class="download-link"
+                  aria-label="Download Category Breakdown chart"
+                  ><i class="fas fa-download"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Score Over Time Section -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Score over Time</h2>
+            <div class="chart-download">
+              <a
+                href="#"
+                class="download-link"
+                aria-label="Download Score over Time chart"
+                ><i class="fas fa-download"></i
+              ></a>
+            </div>
+          </div>
+          <div class="chart-container full-width">
+            <div class="chart-wrapper">
+              <canvas id="scoreChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Awards Section -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Awards</h2>
+          </div>
+          <div class="awards-grid">
+            <div class="award-card">
+              <div class="award-icon">
+                <i class="fas fa-medal"></i>
+              </div>
+              <h4>Top Solver</h4>
+              <p>Solved 10+ challenges</p>
+            </div>
+            <div class="award-card">
+              <div class="award-icon">
+                <i class="fas fa-fire"></i>
+              </div>
+              <h4>On Fire</h4>
+              <p>Solved 3 challenges in 1 hour</p>
+            </div>
+            <div class="award-card">
+              <div class="award-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h4>Brain Master</h4>
+              <p>Solved all Crypto challenges</p>
+            </div>
+            <div class="award-card">
+              <div class="award-icon">
+                <i class="fas fa-magnifying-glass"></i>
+              </div>
+              <h4>Detective</h4>
+              <p>Solved all OSINT challenges</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Solves Table Section -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Solves</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="solves-table">
+              <thead>
+                <tr>
+                  <th>Challenge</th>
+                  <th>Category</th>
+                  <th>Value</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="solvesTableBody">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+  </body>
+</html>

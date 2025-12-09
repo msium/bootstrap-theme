@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications - Al Khwarizmi CTF Contest</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="bootstrap-custom.css" />
+  </head>
+  <body>
+    <!-- Bootstrap Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-lg">
+        <a class="navbar-brand" href="index.html">
+          <i class="fas fa-flag"></i> CTFd
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="users.html">Users</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams.html">Teams</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="scoreboard.html">Scoreboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="challenges.html">Challenges</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin.html"
+                ><i class="fas fa-lock"></i> Admin Panel</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="notifications.html"
+                ><i class="fas fa-bell"></i> Notifications</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="team-profile.html"
+                ><i class="fas fa-users"></i> Team</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="profile.html"
+                ><i class="fas fa-user-circle"></i> Profile</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html"
+                ><i class="fas fa-cog"></i> Settings</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Notifications Page Header -->
+    <section class="page-header">
+      <div class="page-header-content">
+        <h1>Notifications</h1>
+        <p class="page-description">
+          Stay updated with all announcements, contest updates, and activities
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content notifications-main">
+      <!-- Notifications Header with Controls -->
+      <div class="notifications-header">
+        <div class="header-title">
+          <h2>Your Notifications</h2>
+          <span class="unread-badge" id="unreadBadge">5</span>
+        </div>
+        <div class="header-controls">
+          <button class="filter-btn active" data-filter="all" id="filterAll">
+            <i class="fas fa-list"></i> All
+          </button>
+          <button class="filter-btn" data-filter="unread" id="filterUnread">
+            <i class="fas fa-circle"></i> Unread
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="important"
+            id="filterImportant"
+          >
+            <i class="fas fa-star"></i> Important
+          </button>
+          <button class="action-btn" id="markAllRead">
+            <i class="fas fa-check-double"></i> Mark All Read
+          </button>
+        </div>
+      </div>
+
+      <!-- Notifications Tabs -->
+      <div class="notification-tabs">
+        <button class="tab-btn active" data-tab="all-notifications">
+          <i class="fas fa-bell"></i> All Notifications
+        </button>
+        <button class="tab-btn" data-tab="announcements">
+          <i class="fas fa-megaphone"></i> Announcements
+        </button>
+        <button class="tab-btn" data-tab="activities">
+          <i class="fas fa-fire"></i> Activities
+        </button>
+        <button class="tab-btn" data-tab="messages">
+          <i class="fas fa-envelope"></i> Messages
+        </button>
+        <button class="tab-btn" data-tab="system">
+          <i class="fas fa-cog"></i> System
+        </button>
+      </div>
+
+      <!-- Search and Sort -->
+      <div class="notifications-controls">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            id="searchNotifications"
+            placeholder="Search notifications..."
+          />
+        </div>
+        <select id="sortBy" class="sort-select">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="unread">Unread First</option>
+        </select>
+      </div>
+
+      <!-- Notifications Container -->
+      <div class="notifications-container">
+        <div class="notification-list" id="notificationsList">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none">
+          <i class="fas fa-inbox"></i>
+          <h3>No Notifications</h3>
+          <p>You're all caught up! Check back later for updates.</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div
+        class="pagination-controls"
+        id="paginationControls"
+        style="display: none"
+      >
+        <button class="prev-btn" id="prevPage">
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <div class="page-info">
+          <span id="currentPage">1</span> of <span id="totalPages">1</span>
+        </div>
+        <button class="next-btn" id="nextPage">
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </main>
+
+    <!-- Notification Detail Modal -->
+    <div class="notification-modal" id="notificationModal">
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-header">
+          <div class="modal-badge-group">
+            <span class="modal-type-badge" id="modalType">Announcement</span>
+            <span class="modal-time" id="modalTime">2 hours ago</span>
+          </div>
+          <h2 id="modalTitle">Notification Title</h2>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-message" id="modalMessage">
+            Full notification message goes here
+          </div>
+
+          <div class="modal-actions">
+            <button class="action-icon-btn" id="markImportantBtn">
+              <i class="fas fa-star"></i> Mark Important
+            </button>
+            <button class="action-icon-btn" id="deleteBtn">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-overlay" id="modalOverlay"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p>Powered by <strong>CTFd</strong></p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="#">About</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="notifications.js"></script>
+  </body>
+</html>
